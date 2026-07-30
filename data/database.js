@@ -8,7 +8,7 @@ const initDb = (callback) => {
         return callback(null, _db);
     }
 
-    MongoClient.connect(process.env.MONGODB_URI)
+        MongoClient.connect(process.env.MONGODB_URI)
         .then((client) => {
             console.log('✅ Connected to MongoDB');
             _db = client;

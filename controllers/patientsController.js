@@ -20,6 +20,7 @@ const getAll = async (req, res) => {
         });
     }
 };
+
 const getSingle = async (req, res) => {
     try {
         const patientId = new ObjectId(req.params.id);
