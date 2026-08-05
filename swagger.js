@@ -2,8 +2,9 @@ const swaggerAutogen = require('swagger-autogen')();
 
 const doc = {
     info: {
-        title: 'Clinical Management API',
-        description: 'API for managing patients, doctors and appointments',
+        title: "Clinic Management API",
+        description:
+            "API documentation for managing patients, doctors, and appointments.",
         version: '1.0.0'
     },
     host: 'cse-341-team07.onrender.com',

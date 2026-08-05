@@ -1,0 +1,36 @@
+{
+  "firstName": "Emily",
+  "lastName": "Smith",
+  "dateOfBirth": "1987-05-19",
+  "gender": "Female",
+  "phone": "+1-555-567-8901",
+  "email": "emily.smith@example.com",
+  "address": "89 Washington Street, Boston, MA, USA",
+  "emergencyContact": "David Smith",
+  "emergencyPhone": "+1-555-321-7654",
+  "medicalHistory": "Migraine headaches"
+},
+{
+  "firstName": "Jennifer",
+  "lastName": "Brown",
+  "dateOfBirth": "1975-09-30",
+  "gender": "Female",
+  "phone": "+1-555-678-9012",
+  "email": "jennifer.brown@example.com",
+  "address": "430 Sunset Boulevard, Los Angeles, CA, USA",
+  "emergencyContact": "Mark Brown",
+  "emergencyPhone": "+1-555-432-8765",
+  "medicalHistory": "Allergy to penicillin"
+},
+{
+  "firstName": "Olivia",
+  "lastName": "Davis",
+  "dateOfBirth": "1995-12-03",
+  "gender": "Female",
+  "phone": "+1-555-789-0123",
+  "email": "olivia.davis@example.com",
+  "address": "775 River Lane, Denver, CO, USA",
+  "emergencyContact": "William Davis",
+  "emergencyPhone": "+1-555-543-2109",
+  "medicalHistory": "No significant medical history"
+}

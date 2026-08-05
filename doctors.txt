@@ -1,0 +1,42 @@
+{
+  "name": "Dr. Emily Carter",
+  "specialty": "Cardiology",
+  "licenseNumber": "MED-US-458921",
+  "email": "emily.carter@example.com",
+  "phone": "+1-555-234-7890",
+  "yearsOfExperience": 12,
+  "availableDays": [
+    "Monday",
+    "Wednesday",
+    "Friday"
+  ],
+  "status": "Active"
+},
+{
+  "name": "Dr. Michael Anderson",
+  "specialty": "Neurology",
+  "licenseNumber": "MED-US-782345",
+  "email": "michael.anderson@example.com",
+  "phone": "+1-555-987-6543",
+  "yearsOfExperience": 18,
+  "availableDays": [
+    "Tuesday",
+    "Thursday",
+    "Saturday"
+  ],
+  "status": "Active"
+},
+{
+  "name": "Dr. Sarah Williams",
+  "specialty": "Pediatrics",
+  "licenseNumber": "MED-US-639874",
+  "email": "sarah.williams@example.com",
+  "phone": "+1-555-456-1234",
+  "yearsOfExperience": 9,
+  "availableDays": [
+    "Monday",
+    "Tuesday",
+    "Thursday"
+  ],
+  "status": "Active"
+}
