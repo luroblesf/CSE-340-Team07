@@ -14,7 +14,7 @@ const doc = {
 const outputFile = './swagger-output.json';
 
 const endpointsFiles = [
-    './server.js'
+    './app.js'
 ];
 
 swaggerAutogen(outputFile, endpointsFiles, doc);
