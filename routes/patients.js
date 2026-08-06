@@ -5,29 +5,53 @@ const patientsController = require('../controllers/patientsController');
 const isAuthenticated = require('../middleware/authenticate');
 const validatePatient = require('../middleware/validatePatient');
 
-// #swagger.tags = ['Patients']
-router.get('/', patientsController.getAll);
+router.get('/',
+    /*
+    #swagger.tags = ['Patients']
+    #swagger.summary = 'Get all patients'
+    */
+    patientsController.getAll);
 
-// #swagger.tags = ['Patients']
-router.get('/:id', patientsController.getSingle);
 
-// #swagger.tags = ['Patients']
+router.get(
+    '/:id',
+    /*
+    #swagger.tags = ['Patients']
+    #swagger.summary = 'Get patient by ID'
+    */
+    patientsController.getSingle
+);
+
 router.post(
     '/',
+    /*
+    #swagger.tags = ['Patients']
+    #swagger.summary = 'Create patient'
+    */
     isAuthenticated,
     validatePatient,
     patientsController.createPatient
 );
 
-// #swagger.tags = ['Patients']
+
 router.put(
     '/:id',
+    /*
+    #swagger.tags = ['Patients']
+    #swagger.summary = 'Update patient'
+    */
     isAuthenticated,
     validatePatient,
     patientsController.updatePatient
 );
 
-// #swagger.tags = ['Patients']
-router.delete('/:id', patientsController.deletePatient);
+
+router.delete(
+    '/:id',
+    /*
+    #swagger.tags = ['Patients']
+    #swagger.summary = 'Delete patient'
+    */
+    patientsController.deletePatient);
 
 module.exports = router;

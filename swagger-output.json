@@ -8,7 +8,7 @@
   "host": "cse-341-team07.onrender.com",
   "basePath": "/",
   "schemes": [
-    "https"
+    "http"
   ],
   "paths": {
     "/": {
@@ -21,8 +21,42 @@
         }
       }
     },
+    "/login": {
+      "get": {
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/github/callback": {
+      "get": {
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/logout": {
+      "get": {
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
     "/patients/": {
       "get": {
+        "tags": [
+          "Patients"
+        ],
+        "summary": "Get all patients",
         "description": "",
         "responses": {
           "200": {
@@ -34,6 +68,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Patients"
+        ],
+        "summary": "Create patient",
         "description": "",
         "parameters": [
           {
@@ -94,6 +132,10 @@
     },
     "/patients/{id}": {
       "get": {
+        "tags": [
+          "Patients"
+        ],
+        "summary": "Get patient by ID",
         "description": "",
         "parameters": [
           {
@@ -116,6 +158,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Patients"
+        ],
+        "summary": "Update patient",
         "description": "",
         "parameters": [
           {
@@ -180,6 +226,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Patients"
+        ],
+        "summary": "Delete patient",
         "description": "",
         "parameters": [
           {
@@ -204,6 +254,10 @@
     },
     "/doctors/": {
       "get": {
+        "tags": [
+          "Doctors"
+        ],
+        "summary": "Get all doctors",
         "description": "",
         "responses": {
           "200": {
@@ -215,6 +269,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Doctors"
+        ],
+        "summary": "Create doctor",
         "description": "",
         "parameters": [
           {
@@ -269,6 +327,10 @@
     },
     "/doctors/{id}": {
       "get": {
+        "tags": [
+          "Doctors"
+        ],
+        "summary": "Get doctor by ID",
         "description": "",
         "parameters": [
           {
@@ -291,6 +353,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Doctors"
+        ],
+        "summary": "Update doctor",
         "description": "",
         "parameters": [
           {
@@ -349,6 +415,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Doctors"
+        ],
+        "summary": "Delete doctor",
         "description": "",
         "parameters": [
           {
@@ -373,6 +443,10 @@
     },
     "/appointments/": {
       "get": {
+        "tags": [
+          "Appointments"
+        ],
+        "summary": "Get all appointments",
         "description": "",
         "responses": {
           "200": {
@@ -384,6 +458,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Appointments"
+        ],
+        "summary": "Create appointment",
         "description": "",
         "parameters": [
           {
@@ -435,6 +513,10 @@
     },
     "/appointments/{id}": {
       "get": {
+        "tags": [
+          "Appointments"
+        ],
+        "summary": "Get appointment by ID",
         "description": "",
         "parameters": [
           {
@@ -457,6 +539,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Appointments"
+        ],
+        "summary": "Update appointment",
         "description": "",
         "parameters": [
           {
@@ -512,6 +598,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Appointments"
+        ],
+        "summary": "Delete appointment",
         "description": "",
         "parameters": [
           {
@@ -536,6 +626,10 @@
     },
     "/users/": {
       "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get all users",
         "description": "",
         "responses": {
           "200": {
@@ -547,6 +641,10 @@
         }
       },
       "post": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Create user",
         "description": "",
         "parameters": [
           {
@@ -598,6 +696,10 @@
     },
     "/users/{id}": {
       "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get user by ID",
         "description": "",
         "parameters": [
           {
@@ -620,6 +722,10 @@
         }
       },
       "put": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Update user",
         "description": "",
         "parameters": [
           {
@@ -675,6 +781,10 @@
         }
       },
       "delete": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Delete user",
         "description": "",
         "parameters": [
           {

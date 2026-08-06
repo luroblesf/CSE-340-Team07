@@ -6,19 +6,26 @@ const cors = require('cors');
 const passport = require('./config/passport');
 
 const swaggerDocument = require('./swagger-output.json');
+delete swaggerDocument.paths['/login'];
+delete swaggerDocument.paths['/github/callback'];
+delete swaggerDocument.paths['/logout'];
 
 const authRoutes = require('./routes/auth');
+// #swagger.tags = ['Patients']
 const patientsRoutes = require('./routes/patients');
-const doctorsRoutes = require('./routes/doctors');
-const appointmentsRoutes = require('./routes/appointments');
-const usersRoutes = require('./routes/users');
 
+// #swagger.tags = ['Doctors']
+const doctorsRoutes = require('./routes/doctors');
+
+// #swagger.tags = ['Appointments']
+const appointmentsRoutes = require('./routes/appointments');
+
+// #swagger.tags = ['Users']
+const usersRoutes = require('./routes/users');
 
 const app = express();
 
-
 app.set('trust proxy', 1);
-
 
 app.use(express.json());
 app.use(cors());

@@ -1,84 +1,49 @@
 const express = require('express');
-const router = express.Router();
 const passport = require('passport');
 
+const router = express.Router();
 
-/**
- * GitHub Login
- */
+
+// Login GitHub
 router.get(
-    '/github',
-    /*
-    #swagger.ignore = true
-    */
+    '/login',
     passport.authenticate('github', {
-        scope: ['profile', 'email']
+        scope: ['user:email']
     })
 );
 
 
-/**
- * GitHub Callback
- */
+// #swagger.ignore = true
 router.get(
     '/github/callback',
-    /*
-    #swagger.ignore = true
-    */
     passport.authenticate('github', {
-        failureRedirect: '/login'
+        failureRedirect: '/'
     }),
     (req, res) => {
-        res.redirect('/profile');
+        res.redirect('/api-docs');
     }
 );
 
 
-/**
- * User Profile
- */
-router.get(
-    '/profile',
-    /*
-    #swagger.ignore = true
-    */
-    (req, res) => {
-        if (!req.user) {
-            return res.status(401).json({
-                message: 'Not authenticated'
-            });
+// Logout
+router.get('/logout', (req, res, next) => {
+
+    req.logout((err) => {
+
+        if (err) {
+            return next(err);
         }
 
-        res.json({
-            message: 'User profile',
-            user: req.user
+        req.session.destroy(() => {
+
+            res.redirect(
+                'https://github.com/logout'
+            );
+
         });
-    }
-);
 
+    });
 
-/**
- * Logout
- */
-router.get(
-    '/logout',
-    /*
-    #swagger.ignore = true
-    */
-    (req, res, next) => {
-        req.logout((err) => {
-            if (err) {
-                return next(err);
-            }
-
-            req.session.destroy(() => {
-                res.json({
-                    message: 'Logged out successfully'
-                });
-            });
-        });
-    }
-);
-
+});
 
 module.exports = router;

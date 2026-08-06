@@ -5,29 +5,51 @@ const usersController = require('../controllers/usersControllers');
 const validateUser = require('../middleware/validateUser');
 const isAuthenticated = require('../middleware/authenticate');
 
-// #swagger.tags = ['Users']
-router.get('/', usersController.getAll);
+router.get('/',
+    /*
+    #swagger.tags = ['Users']
+    #swagger.summary = 'Get all users'
+    */
+    usersController.getAll);
 
-// #swagger.tags = ['Users']
-router.get('/:id', usersController.getSingle);
 
-// #swagger.tags = ['Users']
+router.get('/:id',
+    /*
+    #swagger.tags = ['Users']
+    #swagger.summary = 'Get user by ID'
+    */
+    usersController.getSingle);
+
+
 router.post(
     '/',
+    /*
+    #swagger.tags = ['Users']
+    #swagger.summary = 'Create user'
+    */
     isAuthenticated,
     validateUser,
     usersController.createUser
 );
 
-// #swagger.tags = ['Users']
+
 router.put(
     '/:id',
+    /*
+    #swagger.tags = ['Users']
+    #swagger.summary = 'Update user'
+    */
     isAuthenticated,
     validateUser,
     usersController.updateUser
 );
 
-// #swagger.tags = ['Users']
-router.delete('/:id', usersController.deleteUser);
+
+router.delete('/:id',
+    /*
+    #swagger.tags = ['Users']
+    #swagger.summary = 'Delete user'
+    */
+    usersController.deleteUser);
 
 module.exports = router;

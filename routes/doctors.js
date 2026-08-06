@@ -6,17 +6,31 @@ const isAuthenticated = require('../middleware/authenticate');
 const validateDoctor = require('../middleware/validateDoctor');
 
 
-// #swagger.tags = ['Doctors']
-router.get('/', doctorsController.getAll);
+
+router.get('/',
+    /*
+    #swagger.tags = ['Doctors']
+    #swagger.summary = 'Get all doctors'
+    */
+    doctorsController.getAll);
 
 
 // #swagger.tags = ['Doctors']
-router.get('/:id', doctorsController.getSingle);
+router.get('/:id',
+    /*
+    #swagger.tags = ['Doctors']
+    #swagger.summary = 'Get doctor by ID'
+    */
+    doctorsController.getSingle);
 
 
 // #swagger.tags = ['Doctors']
 router.post(
     '/',
+    /*
+    #swagger.tags = ['Doctors']
+    #swagger.summary = 'Create doctor'
+    */
     isAuthenticated,
     validateDoctor,
     doctorsController.createDoctor
@@ -26,6 +40,10 @@ router.post(
 // #swagger.tags = ['Doctors']
 router.put(
     '/:id',
+    /*
+    #swagger.tags = ['Doctors']
+    #swagger.summary = 'Update doctor'
+    */
     isAuthenticated,
     validateDoctor,
     doctorsController.updateDoctor
@@ -35,6 +53,10 @@ router.put(
 // #swagger.tags = ['Doctors']
 router.delete(
     '/:id',
+    /*
+    #swagger.tags = ['Doctors']
+    #swagger.summary = 'Delete doctor'
+    */
     doctorsController.deleteDoctor
 );
 

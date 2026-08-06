@@ -5,15 +5,28 @@ const appointmentsController = require('../controllers/appointmentsController');
 const validateAppointment = require('../middleware/validateAppointment');
 const isAuthenticated = require('../middleware/authenticate');
 
-// #swagger.tags = ['Appointments']
-router.get('/', appointmentsController.getAll);
+router.get('/',
+    /*
+    #swagger.tags = ['Appointments']
+    #swagger.summary = 'Get all appointments'
+    */
+    appointmentsController.getAll);
 
 // #swagger.tags = ['Appointments']
-router.get('/:id', appointmentsController.getSingle);
+router.get('/:id',
+    /*
+    #swagger.tags = ['Appointments']
+    #swagger.summary = 'Get appointment by ID'
+    */
+    appointmentsController.getSingle);
 
 // #swagger.tags = ['Appointments']
 router.post(
     '/',
+    /*
+    #swagger.tags = ['Appointments']
+    #swagger.summary = 'Create appointment'
+    */
     isAuthenticated,
     validateAppointment,
     appointmentsController.createAppointment
@@ -22,12 +35,20 @@ router.post(
 // #swagger.tags = ['Appointments']
 router.put(
     '/:id',
+    /*
+    #swagger.tags = ['Appointments']
+    #swagger.summary = 'Update appointment'
+    */
     isAuthenticated,
     validateAppointment,
     appointmentsController.updateAppointment
 );
 
-// #swagger.tags = ['Appointments']
-router.delete('/:id', appointmentsController.deleteAppointment);
+router.delete('/:id',
+    /*
+    #swagger.tags = ['Appointments']
+    #swagger.summary = 'Delete appointment'
+    */
+    appointmentsController.deleteAppointment);
 
 module.exports = router;
