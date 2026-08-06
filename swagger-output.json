@@ -8,7 +8,7 @@
   "host": "cse-341-team07.onrender.com",
   "basePath": "/",
   "schemes": [
-    "http"
+    "https"
   ],
   "paths": {
     "/": {

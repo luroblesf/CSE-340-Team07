@@ -8,7 +8,7 @@ const doc = {
         version: '1.0.0'
     },
     host: 'cse-341-team07.onrender.com',
-    schemes: ['http']
+    schemes: ['https']
 };
 
 const outputFile = './swagger-output.json';
