@@ -1,66 +1,84 @@
 const express = require('express');
+const router = express.Router();
 const passport = require('passport');
 
-const router = express.Router();
 
-
+/**
+ * GitHub Login
+ */
 router.get(
-    '/login',
+    '/github',
+    /*
+    #swagger.ignore = true
+    */
     passport.authenticate('github', {
-        scope: ['user:email']
+        scope: ['profile', 'email']
     })
 );
 
 
+/**
+ * GitHub Callback
+ */
 router.get(
     '/github/callback',
+    /*
+    #swagger.ignore = true
+    */
     passport.authenticate('github', {
-        failureRedirect: '/'
+        failureRedirect: '/login'
     }),
     (req, res) => {
-
         res.redirect('/profile');
-
     }
 );
 
 
-router.get('/profile', (req, res) => {
-
-    if (!req.isAuthenticated()) {
-
-        return res.status(401).json({
-            message: 'Not authenticated'
-        });
-
-    }
-
-    res.status(200).json({
-        message: 'Authenticated user',
-        user: req.user
-    });
-
-});
-
-
-router.get('/logout', (req, res, next) => {
-
-    req.logout((err) => {
-
-        if (err) {
-            return next(err);
+/**
+ * User Profile
+ */
+router.get(
+    '/profile',
+    /*
+    #swagger.ignore = true
+    */
+    (req, res) => {
+        if (!req.user) {
+            return res.status(401).json({
+                message: 'Not authenticated'
+            });
         }
 
-
-        req.session.destroy(() => {
-
-            res.redirect('/');
-
+        res.json({
+            message: 'User profile',
+            user: req.user
         });
+    }
+);
 
-    });
 
-});
+/**
+ * Logout
+ */
+router.get(
+    '/logout',
+    /*
+    #swagger.ignore = true
+    */
+    (req, res, next) => {
+        req.logout((err) => {
+            if (err) {
+                return next(err);
+            }
+
+            req.session.destroy(() => {
+                res.json({
+                    message: 'Logged out successfully'
+                });
+            });
+        });
+    }
+);
 
 
 module.exports = router;
