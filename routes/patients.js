@@ -48,15 +48,11 @@ router.put(
 
 router.delete(
     '/:id',
+    /*
+    #swagger.tags = ['Patients']
+    #swagger.summary = 'Delete patient'
+    */
     isAuthenticated,
-    (req, res) => {
-        console.log('DELETE AUTH:', req.isAuthenticated());
-
-        return res.status(200).json({
-            authenticated: req.isAuthenticated(),
-            message: 'DELETE protegido. NO se eliminó el paciente.'
-        });
-    }
-);
+    patientsController.deletePatient);
 
 module.exports = router;
