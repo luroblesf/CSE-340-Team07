@@ -52,6 +52,7 @@ router.delete(
     #swagger.tags = ['Patients']
     #swagger.summary = 'Delete patient'
     */
+    isAuthenticated,
     patientsController.deletePatient);
 
 module.exports = router;

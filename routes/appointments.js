@@ -49,6 +49,7 @@ router.delete('/:id',
     #swagger.tags = ['Appointments']
     #swagger.summary = 'Delete appointment'
     */
+    isAuthenticated,
     appointmentsController.deleteAppointment);
 
 module.exports = router;

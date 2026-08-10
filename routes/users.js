@@ -50,6 +50,7 @@ router.delete('/:id',
     #swagger.tags = ['Users']
     #swagger.summary = 'Delete user'
     */
+    isAuthenticated,
     usersController.deleteUser);
 
 module.exports = router;

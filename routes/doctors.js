@@ -57,6 +57,7 @@ router.delete(
     #swagger.tags = ['Doctors']
     #swagger.summary = 'Delete doctor'
     */
+    isAuthenticated,
     doctorsController.deleteDoctor
 );
 
